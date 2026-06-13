@@ -1,0 +1,293 @@
+/* Radhika Restaurant Theme - Premium Modern Dark + Traditional Gujarati Touch */
+
+:root {
+    --bg-color: #121212;
+    --card-bg: #1E1E1E;
+    --gold-accent: #D4AF37;
+    --warm-orange: #E67E22;
+    --text-color: #FFFFFF;
+    --text-muted: #A0A0A0;
+    --border-color: rgba(212, 175, 55, 0.15);
+    
+    --success-color: #2ECC71;
+    --danger-color: #E74C3C;
+    --info-color: #3498DB;
+    --warning-color: #F1C40F;
+    
+    --primary-font: 'Outfit', sans-serif;
+    --title-font: 'Playfair Display', serif;
+}
+
+/* Base resets & fonts */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--primary-font);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-title {
+    font-family: var(--title-font);
+    color: var(--gold-accent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #151515;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--gold-accent);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--warm-orange);
+}
+
+/* Glassmorphism & Cards */
+.premium-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* Gujarati Traditional Accents */
+.traditional-border {
+    position: relative;
+}
+.traditional-border::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-accent), var(--warm-orange), var(--gold-accent));
+    width: 100%;
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+/* Buttons */
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold-accent), var(--warm-orange));
+    color: #000000;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+}
+
+.btn-gold:hover, .btn-gold:focus, .btn-gold:active {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+    background: linear-gradient(135deg, var(--warm-orange), var(--gold-accent));
+    color: #000000;
+}
+
+.btn-outline-gold {
+    background: transparent;
+    color: var(--gold-accent);
+    border: 1px solid var(--gold-accent);
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold-accent);
+    color: #000000;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Custom badges */
+.badge-veg {
+    background-color: transparent;
+    color: #2ECC71;
+    border: 1px solid #2ECC71;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.badge-veg::before {
+    content: '● ';
+    font-size: 0.8rem;
+}
+
+.badge-nonveg {
+    background-color: transparent;
+    color: #E74C3C;
+    border: 1px solid #E74C3C;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.badge-nonveg::before {
+    content: '▲ ';
+    font-size: 0.75rem;
+}
+
+/* Navigation & Header */
+.custom-navbar {
+    background-color: rgba(18, 18, 18, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-link {
+    color: var(--text-color) !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--gold-accent) !important;
+}
+
+/* Dashboard Panels Layout */
+.staff-sidebar {
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    min-height: calc(100vh - 56px);
+}
+
+.dashboard-stat {
+    border-left: 4px solid var(--gold-accent);
+}
+
+/* Menu Grid Card Images */
+.menu-card-img {
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    transition: transform 0.5s ease;
+}
+.premium-card:hover .menu-card-img {
+    transform: scale(1.05);
+}
+
+.menu-card-body {
+    padding: 15px;
+}
+
+/* Cart Float button & Side drawer */
+.cart-float-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(230, 126, 34, 0.5);
+    background: linear-gradient(135deg, var(--warm-orange), var(--gold-accent));
+    color: #000000;
+    border: none;
+    transition: all 0.3s ease;
+}
+.cart-float-btn:hover {
+    transform: scale(1.1);
+}
+.cart-badge-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--text-color);
+    color: #000000;
+    border-radius: 50%;
+    padding: 3px 7px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.offcanvas {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-left: 1px solid var(--border-color);
+}
+.offcanvas-header {
+    border-bottom: 1px solid var(--border-color);
+}
+.offcanvas-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 15px;
+}
+
+/* Input Styles */
+.form-select, .form-control {
+    background-color: #1A1A1A;
+    border: 1px solid #333333;
+    color: var(--text-color);
+}
+.form-select:focus, .form-control:focus {
+    background-color: #222222;
+    border-color: var(--gold-accent);
+    color: var(--text-color);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.15);
+}
+.form-select option {
+    background-color: var(--bg-color);
+}
+
+/* Printing styling for table QR cards */
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .print-card {
+        page-break-inside: avoid;
+        border: 2px solid #000000 !important;
+        margin: 20px;
+        padding: 30px;
+        text-align: center;
+        width: 45%;
+        float: left;
+    }
+    .print-card h2 {
+        color: #000000 !important;
+    }
+}
+
+/* Sound Alert Overlay Alert styling */
+.floating-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    animation: slideInRight 0.3s forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(120%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}

@@ -1,0 +1,10 @@
+# Enable URL Rewriting
+RewriteEngine On
+
+# Prevent directory browsing
+Options -Indexes
+
+# Route pretty table URLs like /table/1 or /table/15 to the table handler
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^table/([0-9]+)/?$ table/index.php?id=$1 [L,QSA]
