@@ -1,0 +1,649 @@
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║        RADHIKA RESTAURANT — COMPLETE HOSTING GUIDE (guid.txt)                  ║
+║        Local (XAMPP)  +  Live (InfinityFree)  +  Error Fix Guide               ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+Project: Radhika Restaurant QR Menu & Ordering System (PHP + MySQL)
+Location: Amreli, Gujarat
+Guide Written: June 2026
+Author Note: Follow EVERY step in order. Do NOT skip any step.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 1 — RUN THE SITE LOCALLY ON XAMPP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1 — Install & Start XAMPP
+──────────────────────────────
+1. Download XAMPP from: https://www.apachefriends.org/download.html
+   (Choose PHP 8.x version)
+
+2. Install it (default path: C:\xampp)
+
+3. Open "XAMPP Control Panel"
+
+4. Click START next to:
+   ► Apache  (Port 80)
+   ► MySQL   (Port 3306)
+
+   Both should turn GREEN. If port conflict → see ERROR FIXES section (Part 4).
+
+
+STEP 2 — Copy Your Project Files
+─────────────────────────────────
+1. Open File Explorer and go to: C:\xampp\htdocs\
+
+2. Create a NEW FOLDER named exactly: sem-5-project
+   Full path will be: C:\xampp\htdocs\sem-5-project\
+
+3. Copy ALL your project files from "d:\sem-5 project\" into:
+   C:\xampp\htdocs\sem-5-project\
+
+   The folder should contain:
+     ✔ index.php
+     ✔ login.php
+     ✔ logout.php
+     ✔ install.php
+     ✔ config.php        ← active config (local settings already inside)
+     ✔ configloc.php     ← local XAMPP backup
+     ✔ configin.php      ← InfinityFree template (fill before going live)
+     ✔ .htaccess
+     ✔ manifest.json
+     ✔ sw.js
+     ✔ database.sql
+     ✔ admin\   folder
+     ✔ api\     folder
+     ✔ assets\  folder
+     ✔ cashier\ folder
+     ✔ includes\ folder
+     ✔ kitchen\ folder
+     ✔ table\   folder
+
+
+STEP 3 — Set Up config.php for LOCAL Use
+─────────────────────────────────────────
+You already have TWO ready-made config files in your project:
+
+   configloc.php  → pre-configured for XAMPP local
+   configin.php   → template for InfinityFree live
+
+For LOCAL use — config.php is ALREADY set up correctly with:
+   DB_HOST   = localhost
+   DB_NAME   = radhika_db
+   DB_USER   = root
+   DB_PASS   = (empty)
+   SITE_URL  = http://localhost/sem-5-project
+   DEBUG_MODE = true
+
+No editing needed for local use. Just make sure config.php exists in the root.
+
+   ⚠ If config.php is missing:
+     1. Copy configloc.php
+     2. Rename the copy to: config.php
+     Done!
+
+
+STEP 4 — Run the Web Installer (Creates Database Automatically)
+───────────────────────────────────────────────────────────────
+1. Open your browser and go to:
+   http://localhost/sem-5-project/install.php
+
+2. Fill in the form:
+   ┌──────────────────────────────────────────────┐
+   │  Database Host:     localhost                 │
+   │  Database Name:     radhika_db               │
+   │  Database Username: root                     │
+   │  Database Password: (leave blank/empty)      │
+   │  Admin Username:    admin                    │
+   │  Admin Password:    admin123  (or your own)  │
+   │  Cashier Username:  cashier                  │
+   │  Cashier Password:  cashier123               │
+   │  Kitchen Username:  kitchen                  │
+   │  Kitchen Password:  kitchen123               │
+   └──────────────────────────────────────────────┘
+
+3. Click "Install & Initialize Database"
+
+4. ✔ Installation success message appears!
+   The installer will automatically:
+   - Create the database "radhika_db" in MySQL
+   - Set up all 10 database tables
+   - Add 15 default restaurant tables
+   - Insert 7 default food categories
+   - Create and hash your staff account passwords
+   - Rewrite config.php with your entered credentials
+
+   ⚠ KNOWN FIXED ERROR:
+   If you had previously seen this error:
+   "SQLSTATE[42000]: Cannot truncate a table referenced in a foreign key..."
+   → It has been FIXED. The installer now uses DELETE FROM instead of TRUNCATE.
+   Just run install.php again fresh.
+
+
+STEP 5 — Set Folder Permissions (Windows XAMPP)
+─────────────────────────────────────────────────
+XAMPP on Windows usually doesn't need permission changes, but if image uploads fail:
+1. Right-click → C:\xampp\htdocs\sem-5-project\assets\images\uploads\
+2. Properties → Security → Edit → Give "Full Control" to your Windows user
+3. Click OK
+
+
+STEP 6 — Access the Site
+─────────────────────────
+Customer Menu (simulate table scan):
+   http://localhost/sem-5-project/table/?id=1
+
+Staff Login Page:
+   http://localhost/sem-5-project/login.php
+
+Admin/Owner Dashboard:
+   http://localhost/sem-5-project/admin/dashboard.php
+   Username: admin | Password: admin123
+
+Cashier Dashboard:
+   http://localhost/sem-5-project/cashier/dashboard.php
+   Username: cashier | Password: cashier123
+
+Kitchen Dashboard:
+   http://localhost/sem-5-project/kitchen/dashboard.php
+   Username: kitchen | Password: kitchen123
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 2 — HOST ON INFINITYFREE (FREE LIVE HOSTING)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1 — Create InfinityFree Account
+──────────────────────────────────────
+1. Go to: https://www.infinityfree.com/
+2. Click "Get Free Hosting" → Sign up with your email
+3. Verify your email, then create a hosting account
+4. Choose your free subdomain, e.g.: radhika-restaurant.great-site.net
+   OR connect your own domain if you have one.
+5. Note down: FTP hostname, FTP username, FTP password from the dashboard.
+
+
+STEP 2 — Create MySQL Database on InfinityFree
+───────────────────────────────────────────────
+1. Log in to InfinityFree client area
+2. Go to your hosting account → Control Panel (VistaPanel / cPanel)
+3. Click "MySQL Databases"
+4. Create a new database:
+   DB Name suffix: radhika_db  (it will become: if0_XXXXXXX_radhika_db)
+   DB Password: (create a strong password and NOTE IT DOWN)
+
+5. After creation, find and write down these EXACT values:
+   ► MySQL Hostname: sql3XX.infinityfree.com  (shown in panel — exact!)
+   ► DB Name:        if0_XXXXXXX_radhika_db
+   ► DB User:        if0_XXXXXXX
+   ► DB Password:    (what you set above)
+
+   ⚠ Do NOT use "localhost" as DB_HOST on InfinityFree — it will NOT work!
+   Always use the exact sql3XX.infinityfree.com hostname from the panel.
+
+
+STEP 3 — Set Up configin.php for InfinityFree (LIVE)
+──────────────────────────────────────────────────────
+Open configin.php (in d:\sem-5 project\) and fill in your REAL values:
+
+   define('DB_HOST', 'sql3XX.infinityfree.com');      // ← REPLACE with exact hostname
+   define('DB_NAME', 'if0_XXXXXXX_radhika_db');       // ← REPLACE with exact DB name
+   define('DB_USER', 'if0_XXXXXXX');                  // ← REPLACE with exact DB user
+   define('DB_PASS', 'YOUR_DB_PASSWORD_HERE');        // ← REPLACE with your password
+   define('SITE_URL', 'https://radhika.great-site.net'); // ← REPLACE with your domain
+
+   Also make sure:
+   define('DEBUG_MODE', false);   ← MUST be false on live server
+
+   SAVE configin.php.
+   You will rename it to config.php in the next step.
+
+
+STEP 4 — Upload Files via FTP (FileZilla)
+───────────────────────────────────────────
+1. Download FileZilla (free FTP client): https://filezilla-project.org/
+
+2. Open FileZilla:
+   Host:     ftp.infinityfree.com  (or from your InfinityFree dashboard)
+   Username: if0_XXXXXXX
+   Password: your FTP password (from InfinityFree dashboard)
+   Port:     21
+   Click: Quickconnect
+
+3. On the RIGHT side (server) — navigate to: /htdocs/
+
+4. On the LEFT side (your PC) — navigate to: d:\sem-5 project\
+
+5. BEFORE dragging files — RENAME configin.php to config.php:
+   Right-click configin.php → Rename → config.php
+   (Then do NOT upload configloc.php)
+
+6. Select these files/folders → Drag to RIGHT side (htdocs/ on server):
+
+   ✔ index.php
+   ✔ login.php
+   ✔ logout.php
+   ✔ config.php          ← this is your renamed configin.php with live DB values
+   ✔ .htaccess
+   ✔ manifest.json
+   ✔ sw.js
+   ✔ admin\
+   ✔ api\
+   ✔ assets\
+   ✔ cashier\
+   ✔ includes\
+   ✔ kitchen\
+   ✔ table\
+
+   ✖ DO NOT upload: install.php      ← security risk after install
+   ✖ DO NOT upload: configloc.php    ← local-only file, not needed on server
+   ✖ DO NOT upload: configin.php     ← already renamed to config.php
+   ✖ DO NOT upload: database.sql     ← SQL file not needed on live server
+   ✖ DO NOT upload: guid.txt         ← just a guide file
+   ✖ DO NOT upload: .git\            ← version control folder, not needed
+   ✖ DO NOT upload: README.md        ← just documentation
+
+   After upload is done — on your PC rename config.php back to configin.php
+   so your local copy stays safe and unchanged for next time.
+
+7. Wait for upload to complete (may take 5–15 minutes depending on file count)
+
+
+STEP 5 — Run the Web Installer on InfinityFree
+───────────────────────────────────────────────
+⚠ IMPORTANT: You need to upload install.php JUST for the first run, then delete it!
+
+1. Upload install.php to /htdocs/ via FileZilla
+
+2. Open browser and go to:
+   https://yoursubdomain.great-site.net/install.php
+
+3. Fill in the form with your InfinityFree database values:
+   ┌───────────────────────────────────────────────────────────┐
+   │  Database Host:     sql3XX.infinityfree.com (exact!)     │
+   │  Database Name:     if0_XXXXXXX_radhika_db               │
+   │  Database Username: if0_XXXXXXX                          │
+   │  Database Password: (your DB password)                   │
+   │  Staff credentials: (same as your local setup)           │
+   └───────────────────────────────────────────────────────────┘
+
+4. Click "Install & Initialize Database" → Success!
+
+5. ✔ IMMEDIATELY delete install.php from server (security!):
+   In FileZilla: right-click install.php on server → Delete
+
+
+STEP 6 — Test Live Site
+────────────────────────
+Customer Menu (simulates Table 1 QR scan):
+   https://yoursubdomain.great-site.net/table/?id=1
+
+Staff Login:
+   https://yoursubdomain.great-site.net/login.php
+
+Admin Panel:
+   https://yoursubdomain.great-site.net/admin/dashboard.php
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 3 — SWITCHING BETWEEN LOCAL AND LIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You have TWO permanent config files in your project folder (d:\sem-5 project\):
+
+  ► configloc.php  — ready for XAMPP local (localhost settings)
+  ► configin.php   — ready for InfinityFree live (fill in your real DB + domain)
+
+┌─────────────────────────────────────────────────────────────────┐
+│  TO RUN LOCALLY (XAMPP)                                         │
+│  1. Copy project to C:\xampp\htdocs\sem-5-project\             │
+│  2. Make sure config.php has local (localhost) values           │
+│     OR: copy configloc.php and rename it to config.php          │
+│  3. Start Apache + MySQL in XAMPP                               │
+│  4. Go to: http://localhost/sem-5-project/install.php           │
+│  5. Open: http://localhost/sem-5-project/                       │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│  TO UPLOAD TO INFINITYFREE                                      │
+│  1. Edit configin.php with your real DB values (if not done)    │
+│  2. Rename configin.php → config.php                            │
+│  3. Upload files via FTP (do NOT upload configloc.php)          │
+│  4. Upload install.php → run it → then DELETE it from server    │
+│  5. After upload → rename config.php back to configin.php       │
+│     (so your PC copy stays safe and unchanged for next time)    │
+└─────────────────────────────────────────────────────────────────┘
+
+This way you NEVER need to edit config.php values every time you switch.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 4 — COMMON ERRORS & HOW TO FIX THEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #1: Apache won't start in XAMPP (Port 80 conflict)
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Skype, IIS, or another app is using port 80.
+
+FIX OPTION A — Close conflicting app:
+  Press Win+R → type: services.msc → Find "World Wide Web Publishing" → STOP it
+  Then try starting Apache again.
+
+FIX OPTION B — Change Apache port to 8080:
+  In XAMPP Control Panel → Apache → Config → httpd.conf
+  Find:  Listen 80
+  Change to: Listen 8080
+  Also change: ServerName localhost:80
+           to: ServerName localhost:8080
+  Save → Restart Apache
+  Now access site at: http://localhost:8080/sem-5-project/
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #2: MySQL won't start in XAMPP (Port 3306 conflict)
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Another MySQL instance is running.
+
+FIX:
+  Press Win+R → type: services.msc
+  Find "MySQL" or "MySQL80" service → Right-click → STOP
+  Now start XAMPP MySQL again.
+
+  OR change MySQL port in XAMPP:
+  XAMPP → MySQL → Config → my.ini
+  Find:  port=3306
+  Change to: port=3307
+  In configloc.php change: define('DB_HOST', '127.0.0.1:3307');
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #3: "Access denied for user 'root'@'localhost'"
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Wrong DB_PASS in config.php
+
+FIX:
+  Local XAMPP root has NO password by default.
+  In config.php (local): define('DB_PASS', '');   ← keep empty string
+
+  If you set a password for XAMPP root:
+  → phpMyAdmin → User Accounts → root → Change password
+  → Update configloc.php / config.php accordingly
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #4: Installation Failed: "Cannot truncate a table referenced in a foreign key"
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Old bug in install.php — TRUNCATE TABLE blocked by MySQL foreign key rules.
+
+FIX:
+  ✔ This bug has already been FIXED in your install.php.
+  The installer now uses DELETE FROM + ALTER TABLE AUTO_INCREMENT = 1.
+  Just go to install.php and run the installer again fresh.
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #5: "No such file or directory" / "Connection refused" on InfinityFree
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Wrong DB_HOST in config.php (using "localhost" on InfinityFree)
+
+FIX:
+  1. Log into InfinityFree control panel
+  2. Go to MySQL Databases
+  3. Look at your database — it shows the EXACT hostname like:
+     sql309.infinityfree.com
+  4. Copy that EXACT hostname into configin.php:
+     define('DB_HOST', 'sql309.infinityfree.com');
+  Do NOT use "localhost" on InfinityFree — it will ALWAYS fail.
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #6: White blank page / 500 Internal Server Error
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: PHP error hidden because DEBUG_MODE is false, or .htaccess issue.
+
+FIX:
+  Step 1 — Temporarily turn on debug:
+    In config.php: define('DEBUG_MODE', true);
+    Reload page — now you will see the actual error message.
+
+  Step 2 — Common .htaccess issue on InfinityFree:
+    InfinityFree supports mod_rewrite but HTTPS redirect might cause issues.
+    Try commenting it out in .htaccess if you added a redirect line:
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  Step 3 — After fixing, set DEBUG_MODE back to false on live server.
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #7: Images not uploading / "uploads" folder error
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: The assets/images/uploads/ folder doesn't exist or has wrong permissions.
+
+FIX (InfinityFree via FileZilla):
+  1. In FileZilla, navigate to /htdocs/assets/images/
+  2. Right-click → Create Directory → name it: uploads
+  3. Right-click on "uploads" folder → File Permissions
+  4. Set to: 755
+  5. Check "Recurse into subdirectories" → OK
+
+FIX (XAMPP Local):
+  Create folder manually:
+  C:\xampp\htdocs\sem-5-project\assets\images\uploads\
+  No permission change needed on Windows.
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #8: QR Codes not generating / showing wrong URL
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: SITE_URL in config.php is wrong.
+
+FIX:
+  Make sure SITE_URL is exactly correct (no trailing slash!):
+  Local:  define('SITE_URL', 'http://localhost/sem-5-project');
+  Live:   define('SITE_URL', 'https://yoursubdomain.great-site.net');
+
+  To check: Go to Admin → QR Codes and look at the URL shown on a QR card.
+  It should match your domain exactly.
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #9: "Session not working" / keeps logging out on live
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: SITE_URL mismatch — HTTP vs HTTPS difference.
+
+FIX:
+  1. Make sure SITE_URL uses HTTPS if your live site uses HTTPS:
+     define('SITE_URL', 'https://yoursubdomain.great-site.net');
+  2. No trailing slash at the end.
+  3. InfinityFree gives free SSL automatically. Always use https:// in SITE_URL.
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #10: InfinityFree shows "Error establishing a database connection"
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Wrong DB credentials OR database not created / installer not run.
+
+FIX CHECKLIST:
+  □ Is DB_HOST exactly matching what InfinityFree panel shows?
+    (e.g. sql313.infinityfree.com — NOT localhost)
+  □ Is DB_NAME the full name? (e.g. if0_41941799_radhika_db)
+  □ Is DB_USER correct? (e.g. if0_41941799)
+  □ Is DB_PASS the password you set when creating the database?
+  □ Did you actually CREATE the database in Control Panel → MySQL Databases?
+  □ Did you run install.php on the live server?
+  If all yes → wait 5 minutes (InfinityFree sometimes takes time to activate new DBs)
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #11: "Table doesn't exist" DB error
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: install.php was not run, or installation failed midway.
+
+FIX:
+  Simply run install.php again:
+  Local:  http://localhost/sem-5-project/install.php
+  Live:   https://yoursubdomain.great-site.net/install.php
+  Fill in credentials → Click Install → Done.
+  Then delete install.php from live server immediately.
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #12: Customer can place order without scanning QR (direct URL)
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Normal behavior — the system is designed to require table QR scan.
+
+INFO:
+  Direct URL access to index.php shows menu in "view-only" mode.
+  To simulate a table scan, always use:
+  /table/?id=1  through /table/?id=15
+  (matching your actual table numbers in the admin panel)
+
+
+─────────────────────────────────────────────────────────────────────────────
+ERROR #13: FTP Upload Fails / FileZilla timeout
+─────────────────────────────────────────────────────────────────────────────
+CAUSE: Too many files, slow connection, or FTP settings wrong.
+
+FIX:
+  1. In FileZilla → Edit → Settings → Transfers → Max simultaneous transfers: 1
+  2. Use FTP (not SFTP) — InfinityFree free plan uses plain FTP only
+  3. Port: 21
+  4. If timeout: Edit → Settings → Connection → Timeout: 60 seconds
+  5. Upload in batches (folder by folder) instead of all at once
+  6. Alternative: Use InfinityFree's built-in Online File Manager:
+     Control Panel → Online File Manager → Upload files directly
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 5 — QUICK REFERENCE CONFIG VALUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LOCAL (XAMPP) config.php values:
+──────────────────────────────────
+  DB_HOST    → localhost
+  DB_NAME    → radhika_db
+  DB_USER    → root
+  DB_PASS    → (empty string — no quotes, just empty)
+  SITE_URL   → http://localhost/sem-5-project
+  DEBUG_MODE → true
+
+LIVE (InfinityFree) config.php values:
+────────────────────────────────────────
+  DB_HOST    → sql3XX.infinityfree.com      ← get EXACT value from your panel!
+  DB_NAME    → if0_XXXXXXX_radhika_db      ← get EXACT value from your panel!
+  DB_USER    → if0_XXXXXXX                 ← get EXACT value from your panel!
+  DB_PASS    → (your DB password)
+  SITE_URL   → https://yoursubdomain.great-site.net
+  DEBUG_MODE → false
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 6 — DEPLOYMENT CHECKLIST (USE BEFORE EVERY UPLOAD TO INFINITYFREE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before uploading to InfinityFree, tick every box:
+
+  □ configin.php is filled with your real InfinityFree DB values
+  □ configin.php is renamed to config.php before FTP upload
+  □ SITE_URL in config.php is the live HTTPS domain (NOT localhost)
+  □ DEBUG_MODE is set to false in config.php
+  □ assets/images/uploads/ folder exists on server with 755 permission
+  □ install.php is uploaded → run on live server → IMMEDIATELY DELETED
+  □ configloc.php is NOT uploaded to server
+  □ configin.php is NOT uploaded to server (only config.php)
+  □ database.sql is NOT uploaded (not needed on server)
+  □ .git\ folder is NOT uploaded
+  □ guid.txt and README.md are NOT uploaded (not needed on server)
+  □ After upload → rename config.php back to configin.php on your PC
+  □ Live site loads correctly in browser
+  □ Admin login works at /login.php
+  □ QR code order flow works (scan → menu → cart → order)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 7 — PROJECT DIRECTORY LAYOUT (Reference)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+d:\sem-5 project\
+├── config.php              ← ACTIVE config (edit this to switch environment)
+├── configloc.php           ← LOCAL backup config (XAMPP settings)
+├── configin.php            ← LIVE template config (fill InfinityFree values here)
+├── index.php               ← Customer menu & ordering page
+├── login.php               ← Unified staff login
+├── logout.php              ← Session destroyer
+├── install.php             ← Web installer (DELETE from server after use!)
+├── database.sql            ← SQL schema (used by installer — not for manual import)
+├── manifest.json           ← PWA configuration
+├── sw.js                   ← Service worker (offline support)
+├── .htaccess               ← URL rewrite rules for Apache
+├── admin\
+│   ├── dashboard.php       ← Admin metrics hub
+│   ├── categories.php      ← Food category CRUD
+│   ├── menu.php            ← Menu item CRUD + image upload
+│   ├── tables.php          ← Restaurant table management
+│   ├── qrcodes.php         ← QR code generation & printing
+│   ├── users.php           ← Staff account management
+│   ├── calls.php           ← Waiter call log
+│   └── reports.php         ← Daily sales & analytics
+├── api\
+│   ├── place_order.php     ← Creates new orders
+│   ├── update_order.php    ← Updates order status
+│   ├── cashier_orders.php  ← Cashier dashboard polling
+│   ├── kitchen_orders.php  ← Kitchen dashboard polling
+│   ├── get_order_status.php← Customer order tracking
+│   ├── call_waiter.php     ← Waiter call request
+│   ├── get_waiter_calls.php← Active waiter calls polling
+│   └── resolve_waiter_call.php ← Resolve a waiter call
+├── assets\
+│   ├── css\style.css       ← Premium dark theme styles
+│   ├── js\app.js           ← Customer cart logic
+│   ├── js\qrcode.min.js    ← Client-side QR generator
+│   └── images\uploads\     ← Food item image uploads (needs write permission)
+├── cashier\
+│   └── dashboard.php       ← Cashier panel (accept/reject orders, billing)
+├── kitchen\
+│   └── dashboard.php       ← Kitchen panel (preparing/ready statuses)
+├── includes\
+│   ├── db.php              ← Database connection (loads from config.php)
+│   ├── auth.php            ← Session auth, CSRF, XSS helpers
+│   ├── header.php          ← Global HTML head & styles
+│   └── footer.php          ← Global scripts & footer
+└── table\
+    └── index.php           ← QR scan handler → sets session → redirects to menu
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 8 — INFINITYFREE LIMITATIONS TO KNOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✗ No SSH / shell access
+  ✗ Max phpMyAdmin file upload: 2MB (but we use install.php — no manual import needed)
+  ✗ PHP execution time limit: 30 seconds
+  ✗ No cron jobs on free plan
+  ✗ Bandwidth: 5GB/month (fine for a restaurant)
+  ✗ Site may show InfinityFree banner/ads on free plan
+  ✗ "Abuse protection" may temporarily block IP if too many rapid requests
+  ✓ PHP 7.x and 8.x fully supported
+  ✓ MySQL/MariaDB supported
+  ✓ .htaccess supported (mod_rewrite works — required for /table/1 URLs)
+  ✓ Free SSL/HTTPS provided automatically
+  ✓ Free subdomain: yourname.great-site.net  OR  yourname.rf.gd
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NEED MORE HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  InfinityFree Forum:   https://forum.infinityfree.com/
+  XAMPP FAQ:            https://www.apachefriends.org/faq_windows.html
+  FileZilla Docs:       https://wiki.filezilla-project.org/
+  phpMyAdmin Docs:      https://www.phpmyadmin.net/docs/
+
+  If you still have errors — share the EXACT error message and which step failed.
+  Your AI assistant (Antigravity) will fix it for you immediately!
+
+══════════════════════════════════════════════════════════════════════════════════
+END OF GUIDE
+══════════════════════════════════════════════════════════════════════════════════

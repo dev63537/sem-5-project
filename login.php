@@ -14,7 +14,7 @@ if (isset($_SESSION['user_id']) && isset($_SESSION['role_id'])) {
     exit;
 }
 
-if (!file_exists(__DIR__ . '/includes/db.php')) {
+if (!file_exists(__DIR__ . '/config.php')) {
     header("Location: install.php");
     exit;
 }

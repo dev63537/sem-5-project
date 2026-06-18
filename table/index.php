@@ -2,7 +2,7 @@
 session_start();
 
 // If database is not configured yet, redirect to install wizard
-if (!file_exists('../includes/db.php')) {
+if (!file_exists('../config.php')) {
     header("Location: ../install.php");
     exit;
 }

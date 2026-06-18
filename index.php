@@ -1,6 +1,6 @@
 <?php
-// Check if installer needs to run
-if (!file_exists(__DIR__ . '/includes/db.php')) {
+// Check if installer needs to run (config.php is the new config file)
+if (!file_exists(__DIR__ . '/config.php')) {
     header("Location: install.php");
     exit;
 }

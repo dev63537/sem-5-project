@@ -2,7 +2,7 @@
 header('Content-Type: application/json');
 
 // Ensure database connection
-if (!file_exists('../includes/db.php')) {
+if (!file_exists('../config.php')) {
     echo json_encode(['success' => false, 'message' => 'System not installed.']);
     exit;
 }

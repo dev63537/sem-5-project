@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (!file_exists('../includes/db.php')) {
+if (!file_exists('../config.php')) {
     echo json_encode(['success' => false, 'message' => 'System configuration missing.']);
     exit;
 }
